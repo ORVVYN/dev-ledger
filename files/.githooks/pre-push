@@ -1,0 +1,8 @@
+#!/bin/sh
+# Code without a work record does not go to the remote. Rules: docs/README.md.
+# If the pushed commits change code (what «code» is — tools/dev/config.mjs) but nothing in the living docs, the push
+# stops. When there is truly nothing to record: the line «Docs: not needed» in any commit message.
+command -v node >/dev/null 2>&1 || { echo "pre-push: node is not found, the work record check is skipped" >&2; exit 0; }
+root=$(git rev-parse --show-toplevel)
+[ -f "$root/tools/dev/session.mjs" ] || exit 0
+exec node "$root/tools/dev/session.mjs" push-gate "$1"

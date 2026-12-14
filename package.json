@@ -1,0 +1,12 @@
+{
+  "name": "dev-ledger",
+  "version": "0.1.0",
+  "description": "Work records, a ledger of checks and Claude Code hooks that keep a repository honest about what is done",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test test/install.test.mjs"
+  }
+}

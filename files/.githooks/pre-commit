@@ -1,0 +1,9 @@
+#!/bin/sh
+# A commit with errors in the docs/ sources does not go through. Rules: docs/README.md.
+command -v node >/dev/null 2>&1 || { echo "pre-commit: node is not found, the docs check is skipped" >&2; exit 0; }
+root=$(git rev-parse --show-toplevel)
+[ -f "$root/tools/docs/check.mjs" ] || exit 0
+node "$root/tools/docs/check.mjs" --quiet || {
+  echo "Commit stopped: fix the docs (npm run docs:check)." >&2
+  exit 1
+}
